@@ -1,0 +1,16 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+    New Post
+{% endblock %}
+
+{% block content %} 
+<section>
+    <h2>Add a new Post</h2>
+    <form action="{% url 'posts:new-post' %}" method = "post" enctype = "multipart/form-data">
+        {% csrf_token %}
+        {{form}}
+        <button>Post</button>
+    </form>
+</section>
+{% endblock %}
